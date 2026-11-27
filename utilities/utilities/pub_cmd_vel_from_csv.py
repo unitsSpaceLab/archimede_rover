@@ -1,4 +1,8 @@
-#!/usr/bin/env python3.10
+#!/usr/bin/env python3
+
+from ament_index_python.packages import get_package_share_directory
+import os
+import argparse
 
 import rclpy
 from rclpy.node import Node
@@ -8,17 +12,12 @@ import pandas
 
 
 class cmdVelPubNode(Node):
-    def __init__(self):
-        # import the cmd_vel file
-        cmd_vel_path = '~/archimede_ros2_ws/src/archimede_rover/utilities/util_files/cmd_vel_sequence.csv'
-        topic_name = 'Archimede/cmd_vel'
-        use_sim_time = True
+    def __init__(self, cmd_vel_path, topic_name, use_sim_time):
+        super().__init__('cmd_vel_publisher_node',
+            parameter_overrides=[Parameter("use_sim_time", value=use_sim_time)]
+        )
 
         self.file = pandas.read_csv(cmd_vel_path)
-
-        super().__init__('cmd_vel_publisher_node',
-            parameter_overrides=[Parameter("use_sim_time", Parameter.Type.BOOL, True)]
-        )
 
         self.pub = self.create_publisher(Twist, topic_name,1)
         self.msg = Twist()
@@ -61,8 +60,39 @@ class cmdVelPubNode(Node):
 
 
 def main(args=None) -> None:
-    rclpy.init(args=args)
-    node = cmdVelPubNode()
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        '--cmd-vel-path',
+        default=None,
+        help='Path to the CSV command sequence.'
+    )
+    parser.add_argument(
+        '--topic-name',
+        default='Archimede/cmd_vel',
+        help='Command velocity topic.'
+    )
+    parser.add_argument(
+        '--use-sim-time',
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help='Use simulation time (default: True).'
+    )
+
+    cli_args, ros_args = parser.parse_known_args(args=args)
+
+    if cli_args.cmd_vel_path is None:
+        cli_args.cmd_vel_path = os.path.join(
+            get_package_share_directory('utilities'),
+            'data', 'cmd_vel_sequence.csv'
+        )
+
+    rclpy.init(args=ros_args)
+    node = cmdVelPubNode(
+        cli_args.cmd_vel_path,
+        cli_args.topic_name,
+        cli_args.use_sim_time
+    )
+
     try:
         rclpy.spin(node)
     except KeyboardInterrupt:

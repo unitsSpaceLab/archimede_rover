@@ -4,14 +4,16 @@
   <name>utilities</name>
   <version>1.0.0</version>
   <description>General Utilities</description>
-  <maintainer email="smcotti@gmail.com">s250877</maintainer>
+  <maintainer email="smcotti@gmail.com">Simone COTTIGA</maintainer>
   <license>TODO: License declaration</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
   <buildtool_depend>ament_cmake_python</buildtool_depend>
 
-  <depend>rclpy</depend>
-  <depend>geometry_msgs</depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>python3-pandas</exec_depend>
 
   <export>
     <build_type>ament_cmake</build_type>

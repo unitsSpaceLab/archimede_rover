@@ -1,17 +1,13 @@
-# robot4ws_msgs, needed for rosidl_generator_py (ROS2 only)
-empy==3.3.4 # version 4.1 tried, and gives some error
-lark
+# Packages python runtime dependencies, these will 
+#   be installed in the python virtual environment
 
 # kinematics
 rospkg
-quaternion #not sure
 numpy-quaternion
+# others are in the custom kinematics python package, see robot4ws_kinematics/README.md
 
 # teleop keyboard
 pynput
 
-# terrain slip plugin
-joblib
-
-# cmd_vel_publisher node
+# utilities
 pandas

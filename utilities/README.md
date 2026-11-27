@@ -22,4 +22,16 @@
 
 * ***pub_cmd_vel_from_csv.py*** : runs a ros2 node that reads high level command velocity data from a csv file and publishes them at the specified timestamp. Published topic and csv file path are hardcoded for now, change them from the code. Check ***util_files/cmd_vel_sequence.py*** for an example of csv file structure.
 
-    **usage**: ```ros2 run utilities pub_cmd_vel_from_csv.py```
+    **usage**:
+    ```
+    # All defaults
+    ros2 run utilities pub_cmd_vel_from_csv.py
+
+    # Custom CSV and topic
+    ros2 run utilities pub_cmd_vel_from_csv.py \
+        --cmd-vel-path /path/to/sequence.csv \
+        --topic-name /your/topic_name
+
+    # Disable simulation time
+    ros2 run utilities pub_cmd_vel_from_csv.py --no-use-sim-time
+    ```
