@@ -36,5 +36,5 @@
 [submodule "gz_terramechanics"]
 	path = gz_terramechanics
 	url = https://github.com/unitsSpaceLab/gz-terramechanics.git
-	branch = devel
+	branch = gz_harmonic
         update = rebase
